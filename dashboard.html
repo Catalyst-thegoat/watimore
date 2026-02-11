@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - wati.morocco</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Cairo', sans-serif; }
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); }
+        .btn-whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen text-white">
+    <div class="flex">
+        <aside class="w-64 glass min-h-screen p-6">
+            <div class="text-2xl font-bold mb-8">💬 wati.morocco</div>
+            <nav class="space-y-4">
+                <a href="#" class="block py-2 px-4 rounded-lg bg-brand-500/20 text-brand-400">الرئيسية</a>
+                <a href="#" class="block py-2 px-4 rounded-lg hover:bg-white/5">الرسائل</a>
+                <a href="#" class="block py-2 px-4 rounded-lg hover:bg-white/5">العملاء</a>
+                <a href="#" class="block py-2 px-4 rounded-lg hover:bg-white/5">الإحصائيات</a>
+                <a href="#" class="block py-2 px-4 rounded-lg hover:bg-white/5">الإعدادات</a>
+            </nav>
+        </aside>
+        
+        <main class="flex-1 p-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold">مرحباً، <span id="userName">التاجر</span></h1>
+                <div class="flex items-center gap-4">
+                    <span id="planBadge" class="bg-brand-500 px-4 py-2 rounded-full text-sm">خطة مجانية</span>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-gray-400 mb-2">الرسائل المستخدمة</div>
+                    <div class="text-3xl font-bold" id="messagesUsed">0</div>
+                    <div class="text-sm text-gray-500">من 100 هذا الشهر</div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-gray-400 mb-2">العملاء</div>
+                    <div class="text-3xl font-bold">0</div>
+                    <div class="text-sm text-gray-500">جديد هذا الأسبوع</div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-gray-400 mb-2">المبيعات</div>
+                    <div class="text-3xl font-bold">0</div>
+                    <div class="text-sm text-gray-500">درهم</div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-gray-400 mb-2">نسبة الرد</div>
+                    <div class="text-3xl font-bold">--%</div>
+                    <div class="text-sm text-gray-500">هذا الأسبوع</div>
+                </div>
+            </div>
+            
+            <div class="glass rounded-2xl p-8">
+                <h2 class="text-xl font-bold mb-6">أرسل رسالة واتساب</h2>
+                <form id="sendMessageForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-400 mb-2">رقم الهاتف</label>
+                        <input type="tel" id="phone" placeholder="+212 6XX XXX XXX" class="w-full bg-white/10 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-2">الرسالة</label>
+                        <textarea id="message" rows="4" placeholder="اكتب رسالتك هنا..." class="w-full bg-white/10 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500"></textarea>
+                    </div>
+                    <button type="submit" class="btn-whatsapp px-8 py-4 rounded-xl font-bold">📤 إرسال</button>
+                </form>
+            </div>
+            
+            <div class="mt-8 glass rounded-2xl p-8">
+                <h2 class="text-xl font-bold mb-6">ترقية خطتك</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="border border-white/10 rounded-xl p-6">
+                        <h3 class="font-bold mb-2">المحترف</h3>
+                        <div class="text-2xl font-bold mb-4">199 درهم<span class="text-sm text-gray-400">/شهر</span></div>
+                        <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                            <li>✅ 5 مستخدمين</li>
+                            <li>✅ رسائل غير محدودة</li>
+                            <li>✅ روبوت الدردشة</li>
+                        </ul>
+                        <button class="w-full btn-whatsapp py-3 rounded-xl font-semibold">ترقية</button>
+                    </div>
+                    <div class="border border-brand-400 rounded-xl p-6">
+                        <div class="inline-block bg-brand-500 text-xs px-3 py-1 rounded-full mb-2">الأفضل</div>
+                        <h3 class="font-bold mb-2">الشركة</h3>
+                        <div class="text-2xl font-bold mb-4">499 درهم<span class="text-sm text-gray-400">/شهر</span></div>
+                        <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                            <li>✅ مستخدمين غير محدودين</li>
+                            <li>✅ كل الميزات</li>
+                            <li>✅ دعم هاتفي</li>
+                        </ul>
+                        <button class="w-full btn-whatsapp py-3 rounded-xl font-semibold">ترقية</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Demo dashboard functionality
+        document.getElementById('sendMessageForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            // Simulate sending
+            alert('✅ تم إرسال الرسالة بنجاح!\n\nفي الإنتاج، هذا سيرسل فعلياً عبر WhatsApp Business API');
+            
+            // Update stats
+            const used = parseInt(document.getElementById('messagesUsed').textContent) + 1;
+            document.getElementById('messagesUsed').textContent = used;
+        });
+    </script>
+</body>
+</html>
